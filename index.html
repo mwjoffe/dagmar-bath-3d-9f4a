@@ -1,0 +1,328 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Dagmar Primary Suite &amp; Bath — Option 1A Interactive 3D Studio</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap"
+      rel="stylesheet"
+    />
+    <script type="module" crossorigin src="./assets/index-rzfLUgcR.js"></script>
+    <link rel="modulepreload" crossorigin href="./assets/three-DFv21qWn.js">
+    <link rel="stylesheet" crossorigin href="./assets/index-C6kIEw-a.css">
+  </head>
+  <body>
+    <div id="app">
+      <!-- WebGL Viewport -->
+      <div id="viewport" aria-label="Interactive 3D Architectural Model"></div>
+
+      <!-- Loading Overlay -->
+      <div id="loader" class="loader" role="status" aria-live="polite">
+        <div class="loader-card">
+          <div id="loader-eyebrow" class="loader-eyebrow">Studio Marcoux · Option 1A</div>
+          <h1 class="loader-title">Dagmar Primary Suite &amp; Bath</h1>
+          <div class="loader-bar-track">
+            <div id="loader-bar" class="loader-bar-fill"></div>
+          </div>
+          <div id="loader-status" class="loader-status">Loading 3D architectural model…</div>
+        </div>
+      </div>
+
+      <!-- Top Editorial Bar -->
+      <header class="topbar">
+        <div class="brand-pill">
+          <span class="brand-dot" aria-hidden="true"></span>
+          <div class="brand-text">
+            <div class="brand-title">Dagmar Primary Suite <span class="brand-sep">·</span> <em id="brand-option-label">Option 1A</em></div>
+            <div class="brand-sub" id="active-cam-subtitle">Hero Bathroom Overview — Polished Nickel (PVD)</div>
+          </div>
+        </div>
+
+        <div class="topbar-actions">
+          <button id="btn-open-renders" class="pill-btn pill-btn-accent" type="button" title="Inspect 2K Cycles Renders & Plans (G)">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+              <rect x="3" y="4" width="18" height="16" rx="2" />
+              <circle cx="8.5" cy="9.5" r="1.5" />
+              <path d="M21 15l-5-5L5 20" />
+            </svg>
+            <span>2K Cycles Studio</span>
+          </button>
+          <button id="btn-open-specs" class="pill-btn" type="button" title="Architectural Specifications (I)">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+              <path d="M4 6h16M4 12h16M4 18h10" />
+            </svg>
+            <span id="btn-specs-label">Option 1A Specs</span>
+          </button>
+          <button id="btn-toggle-sidebar" class="pill-btn pill-btn-icon" type="button" aria-expanded="true" title="Toggle Architectural Controls (C)">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+              <line x1="4" y1="7" x2="20" y2="7" />
+              <circle cx="9" cy="7" r="2" fill="currentColor" />
+              <line x1="4" y1="12" x2="20" y2="12" />
+              <circle cx="15" cy="12" r="2" fill="currentColor" />
+              <line x1="4" y1="17" x2="20" y2="17" />
+              <circle cx="10" cy="17" r="2" fill="currentColor" />
+            </svg>
+            <span class="hide-sm">Controls</span>
+          </button>
+        </div>
+      </header>
+
+      <!-- Walkthrough Mode Floating HUD -->
+      <div id="walkthrough-hud" class="walkthrough-hud hidden" aria-live="polite">
+        <span class="hud-badge">Walkthrough · 1.50m Eye</span>
+        <span class="hud-hint"><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> or Arrows to move · Drag to look · <kbd>Shift</kbd> faster</span>
+        <button id="btn-exit-walkthrough" class="hud-exit" type="button">Return to Orbit</button>
+      </div>
+
+      <!-- Collapsible Right Controls Panel -->
+      <aside id="controls-panel" class="controls-panel" aria-label="Architectural Controls">
+        <div class="panel-header">
+          <span class="panel-eyebrow">Architectural Studio</span>
+          <button id="btn-reset-view" class="ghost-link" type="button" title="Reset current camera (R)">Reset View</button>
+        </div>
+
+        <!-- Design Option Switcher -->
+        <section class="control-group control-group-option">
+          <div class="control-label">Design Option <span class="control-meta">Key O</span></div>
+          <div class="segmented segmented-option" role="group" aria-label="Design Option">
+            <button id="option-1a" class="seg-btn active" type="button" aria-pressed="true">Option 1A</button>
+            <button id="option-2b" class="seg-btn" type="button" aria-pressed="false">Option 2B</button>
+          </div>
+          <div id="option-summary" class="option-summary">Two-zone bath · Front bedroom millwork</div>
+        </section>
+
+        <!-- Navigation Mode -->
+        <section class="control-group">
+          <div class="control-label">Navigation Mode</div>
+          <div class="segmented" role="group" aria-label="Navigation Mode">
+            <button id="mode-orbit" class="seg-btn active" type="button">Orbit 3D</button>
+            <button id="mode-walk" class="seg-btn" type="button">Walkthrough</button>
+          </div>
+        </section>
+
+        <!-- Lighting Mood -->
+        <section class="control-group">
+          <div class="control-label">Lighting Mood</div>
+          <div class="segmented" role="group" aria-label="Lighting Mood">
+            <button id="mood-day" class="seg-btn active" type="button">Afternoon Sun</button>
+            <button id="mood-evening" class="seg-btn" type="button">2700K Spa Evening</button>
+          </div>
+        </section>
+
+        <!-- Style 1 Metal Finish -->
+        <section class="control-group">
+          <div class="control-label">Style 1 Metal Finish <span class="control-meta">Live PBR</span></div>
+          <div class="finish-grid" role="group" aria-label="Style 1 Metal Finish">
+            <button id="finish-nickel" class="finish-btn active" type="button">
+              <span class="swatch swatch-nickel" aria-hidden="true"></span>
+              <span class="finish-copy">
+                <strong>Polished Nickel</strong>
+                <small>PVD · Primary</small>
+              </span>
+            </button>
+            <button id="finish-brass" class="finish-btn" type="button">
+              <span class="swatch swatch-brass" aria-hidden="true"></span>
+              <span class="finish-copy">
+                <strong>Polished Brass</strong>
+                <small>Uncoated · p.20 Alt</small>
+              </span>
+            </button>
+          </div>
+        </section>
+
+        <!-- Cutaway Layers -->
+        <section class="control-group">
+          <div class="control-label">Cutaway Layers</div>
+          <div class="toggle-list">
+            <label class="toggle-row">
+              <span class="toggle-info">
+                <strong>Roof &amp; Ceiling</strong>
+                <small>Shed roof &amp; vaulted attic</small>
+              </span>
+              <input id="toggle-ceiling" type="checkbox" checked />
+              <span class="switch" aria-hidden="true"></span>
+            </label>
+            <label class="toggle-row">
+              <span class="toggle-info">
+                <strong>South Wall</strong>
+                <small>Opens shower, WC &amp; millwork</small>
+              </span>
+              <input id="toggle-south-wall" type="checkbox" checked />
+              <span class="switch" aria-hidden="true"></span>
+            </label>
+            <label class="toggle-row">
+              <span class="toggle-info">
+                <strong>Bath Entry Door</strong>
+                <small>Inward leaf at bath threshold</small>
+              </span>
+              <input id="toggle-entry-door" type="checkbox" />
+              <span class="switch" aria-hidden="true"></span>
+            </label>
+            <label class="toggle-row">
+              <span class="toggle-info">
+                <strong>Exterior Context</strong>
+                <small>Cedar fence, brick &amp; foliage</small>
+              </span>
+              <input id="toggle-exterior" type="checkbox" checked />
+              <span class="switch" aria-hidden="true"></span>
+            </label>
+          </div>
+        </section>
+
+        <!-- Current View Quick Action -->
+        <section class="control-group control-group-footer">
+          <button id="btn-view-current-cycles" class="full-cta" type="button">
+            <span>Compare Active View in 2K Cycles</span>
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M5 12h14M13 5l7 7-7 7" />
+            </svg>
+          </button>
+          <div class="shortcut-footer">
+            <span><kbd>1</kbd>–<kbd>0</kbd> Views</span>
+            <span><kbd>O</kbd> 1A/2B</span>
+            <span><kbd>G</kbd> Studio</span>
+            <span><kbd>W</kbd> Walk</span>
+          </div>
+        </section>
+      </aside>
+
+      <!-- Bottom Camera Filmstrip -->
+      <nav id="filmstrip-dock" class="filmstrip-dock" aria-label="Camera Presets">
+        <div class="filmstrip-header">
+          <div class="filmstrip-meta">
+            <span id="filmstrip-cam-tag" class="cam-tag">01</span>
+            <span id="filmstrip-cam-title" class="cam-title">Hero Bathroom Overview</span>
+          </div>
+          <button id="btn-collapse-filmstrip" class="ghost-link" type="button" title="Collapse/expand filmstrip">Hide Strip</button>
+        </div>
+        <div id="filmstrip-track" class="filmstrip-track" role="list"></div>
+      </nav>
+
+      <!-- 2K Cycles Render Studio & Plan Comparison Modal -->
+      <div id="cycles-modal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="cycles-modal-title">
+        <div class="modal-backdrop" data-close-modal="cycles-modal"></div>
+        <div class="modal-shell cycles-shell">
+          <div class="modal-topbar">
+            <div class="modal-title-wrap">
+              <span class="modal-eyebrow">2K Cycles Metal Photorealistic Studio</span>
+              <h2 id="cycles-modal-title" class="modal-title">Hero Bathroom Overview</h2>
+            </div>
+
+            <div class="modal-controls">
+              <div class="segmented segmented-compact" role="group" aria-label="Comparison Mode">
+                <button id="cmp-render-only" class="seg-btn active" type="button">2K Render</button>
+                <button id="cmp-plan-p10" class="seg-btn" type="button">Option 1A Plan (p.10)</button>
+                <button id="cmp-mood-p07" class="seg-btn" type="button">Page 7 Look &amp; Feel</button>
+              </div>
+              <button id="btn-cycles-contact" class="pill-btn" type="button">Contact Sheet</button>
+              <button id="btn-cycles-zoom" class="pill-btn" type="button">Zoom 100%</button>
+              <a id="btn-cycles-download" class="pill-btn" href="#" download>Download PNG</a>
+              <button class="icon-close" type="button" data-close-modal="cycles-modal" aria-label="Close modal">✕</button>
+            </div>
+          </div>
+
+          <div id="cycles-stage" class="cycles-stage">
+            <button id="btn-cycles-prev" class="stage-nav stage-nav-prev" type="button" aria-label="Previous render">‹</button>
+
+            <div id="cycles-media-grid" class="cycles-media-grid">
+              <figure class="media-pane" id="cycles-primary-pane">
+                <img id="cycles-main-img" src="" alt="2K Cycles Render" />
+                <figcaption id="cycles-main-caption"></figcaption>
+              </figure>
+              <figure class="media-pane media-pane-ref hidden" id="cycles-ref-pane">
+                <img id="cycles-ref-img" src="" alt="Architectural Reference" />
+                <figcaption id="cycles-ref-caption"></figcaption>
+              </figure>
+            </div>
+
+            <button id="btn-cycles-next" class="stage-nav stage-nav-next" type="button" aria-label="Next render">›</button>
+          </div>
+
+          <div id="cycles-thumbs" class="cycles-thumbs"></div>
+        </div>
+      </div>
+
+      <!-- Architectural Spec Card Modal -->
+      <div id="specs-modal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="specs-modal-title">
+        <div class="modal-backdrop" data-close-modal="specs-modal"></div>
+        <div class="modal-shell specs-shell">
+          <div class="modal-topbar">
+            <div class="modal-title-wrap">
+              <span class="modal-eyebrow">Architectural Specification · Verified CAD Registration</span>
+              <h2 id="specs-modal-title" class="modal-title">Dagmar Primary Suite — Option 1A</h2>
+            </div>
+            <div class="modal-controls">
+              <button id="btn-specs-open-p10" class="pill-btn pill-btn-accent" type="button">Compare on Option 1A Plan</button>
+              <button class="icon-close" type="button" data-close-modal="specs-modal" aria-label="Close specs">✕</button>
+            </div>
+          </div>
+
+          <div class="specs-body">
+            <div class="spec-grid">
+              <article class="spec-card">
+                <h3>Option 1A Spatial Envelope</h3>
+                <dl class="spec-dl">
+                  <div><dt>Full Floor Run</dt><dd>43'-9 5/8" (13.35 m) interior E–W</dd></div>
+                  <div><dt>Renovated Bath Wing</dt><dd>18'-2 1/4" × 8'-4" (West 6'-7" + 5" pocket + East 7'-9 1/4")</dd></div>
+                  <div><dt>Bath Shed Ceiling</dt><dd>8'-10" (2.69 m) South → 7'-6" (2.29 m) North (9.1° slope)</dd></div>
+                  <div><dt>Front Attic Vault</dt><dd>8'-0" flat collar tie, 90" structural beam, 36.1° W / 38.4° E roof slopes</dd></div>
+                  <div><dt>Glazing Openings</dt><dd>W1 Quarter-Arch, W2 Velux Skylight, W3 &amp; W4 Paired Casements, W5 East Octagon</dd></div>
+                </dl>
+              </article>
+
+              <article class="spec-card">
+                <h3>Page 7 Quiet-Luxury Materials</h3>
+                <dl class="spec-dl">
+                  <div><dt>Bath Floor &amp; Tub Dado</dt><dd>24"×24" honed warm pale limestone tiles + continuous 35" flush tub dado sill</dd></div>
+                  <div><dt>Wet Accent Tile</dt><dd>2"×8" vertically stacked handmade ivory zellige (shower &amp; upper tub wall)</dd></div>
+                  <div><dt>Wall &amp; Portal Finish</dt><dd>Hand-troweled alabaster-sand limewash plaster w/ trimless pocket portal</dd></div>
+                  <div><dt>Vanity &amp; Built-In Tops</dt><dd>Honed Carrara marble w/ mitered 4" apron &amp; solid pier backsplash</dd></div>
+                  <div><dt>Bath Millwork</dt><dd>Matte warm greige flat-panel lacquer (Vanity, full-height Linens, Storage, East counter)</dd></div>
+                  <div><dt>Bedroom &amp; Hall Floor</dt><dd>Existing 7" wide-plank natural European white oak (E–W orientation)</dd></div>
+                </dl>
+              </article>
+
+              <article class="spec-card">
+                <h3>Style 1 Plumbing &amp; Fixtures</h3>
+                <dl class="spec-dl">
+                  <div><dt>Metal Finish</dt><dd>Polished Nickel (PVD) primary · Polished Brass Uncoated (p.20 Alt) live-switchable</dd></div>
+                  <div><dt>Lavatory Faucet</dt><dd>California Faucets Avalon Wall-Mount TO-V6202-7 + Kohler Verticyl K-8189-0 sink</dd></div>
+                  <div><dt>Walk-In Shower</dt><dd>Frameless low-iron glass, Avalon 6" ultra-thin SH-162-6.FR + StyleTherm TO-TH1L-62</dd></div>
+                  <div><dt>Freestanding Tub</dt><dd>58"×28.5" matte-white thin-rim oval tub, Avalon TS-65 spout + TO-TH1L-62 valve</dd></div>
+                  <div><dt>Toilet Alcove</dt><dd>Toto EP WASHLET+ S5 wall-hung (#01 Cotton) + Geberit Sigma 20 brushed/polished plate</dd></div>
+                </dl>
+              </article>
+
+              <article class="spec-card" id="spec-card-2b">
+                <h3>Option 2B Spatial Envelope &amp; Layout (Page 13)</h3>
+                <dl class="spec-dl">
+                  <div><dt>Walk-Through Closet</dt><dd>5'-1" (1.55 m) entry zone — hanging + dresser North, full wardrobe run South, central aisle</dd></div>
+                  <div><dt>Closet / Bath Partition</dt><dd>5" framed partition wall with 2'-4" inward-swinging passage door into primary bath</dd></div>
+                  <div><dt>Renovated Bath Zone</dt><dd>9'-8" (2.95 m) main wet room — 7'-0" floating/slab vanity &amp; wall-hung toilet along North wall</dd></div>
+                  <div><dt>Walk-In Shower (SW)</dt><dd>4'-6" (1.37 m) frameless glass enclosure with Style 1 Avalon trim &amp; ivory zellige</dd></div>
+                  <div><dt>Freestanding Tub (SE)</dt><dd>5'-2" (1.57 m) soaking tub zone beneath East/North glazing with honed limestone dado</dd></div>
+                  <div><dt>Front Bedroom</dt><dd>Open architectural plan — no front bedroom south-wall cabinetry (storage consolidated in closet)</dd></div>
+                </dl>
+              </article>
+
+              <article class="spec-card">
+                <h3>Front Bedroom Option 1A Millwork</h3>
+                <dl class="spec-dl">
+                  <div><dt>Total South-Wall Run</dt><dd>15'-4" (4.67 m) continuous custom architectural built-in</dd></div>
+                  <div><dt>Desk / Dresser (West)</dt><dd>7'-4" W × 18" D × 29.5" H — natural white oak top &amp; drawer fronts under W1</dd></div>
+                  <div><dt>Wardrobe 1 (Center-W)</dt><dd>4'-0" W × 25.3" D — custom-scribed at 36.1° to attic roof slope (88.5" → 72.5")</dd></div>
+                  <div><dt>Wardrobe 2 (Center-E)</dt><dd>4'-0" W × 25.3" D × 88.5" H — matte alabaster flat-panel clearing 90" ceiling beam</dd></div>
+                  <div><dt>East Bath Millwork</dt><dd>4'-0" full-height Linens + 34.5" counter-height Storage &amp; East Built-In clearing W5 by 6.5"</dd></div>
+                </dl>
+              </article>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </body>
+</html>

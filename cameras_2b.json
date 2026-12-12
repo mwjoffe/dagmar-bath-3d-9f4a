@@ -1,0 +1,206 @@
+{
+  "option": "2B",
+  "coordinate_system": "blender_z_up_meters",
+  "cameras": [
+    {
+      "id": "cam01_hero_bath_overview",
+      "title": "Hero Bathroom Overview (From Bath Threshold Looking East)",
+      "type": "PERSP",
+      "location_m": [
+        10.85,
+        1.68,
+        1.44
+      ],
+      "target_m": [
+        12.65,
+        1.05,
+        1.0
+      ],
+      "focal_length_mm": 21.0,
+      "ortho_scale_m": null,
+      "shift_y": 0.02,
+      "ceiling_visible": true,
+      "subject": "Hero view from the 2'-4\" bath entry doorway showing the 7'-0\" vanity & W4 (left), walk-in glass shower (foreground right), freestanding oval tub beneath East Octagonal Window W5 (mid-right), and Toto wall-hung toilet (far left)."
+    },
+    {
+      "id": "cam02_vanity_style1_closeup",
+      "title": "7'-0\" Vanity, Kohler Verticyl Sink & Style 1 Avalon Faucet",
+      "type": "PERSP",
+      "location_m": [
+        11.12,
+        1.18,
+        1.38
+      ],
+      "target_m": [
+        11.02,
+        2.4,
+        1.16
+      ],
+      "focal_length_mm": 25.0,
+      "ortho_scale_m": null,
+      "shift_y": 0.02,
+      "ceiling_visible": true,
+      "subject": "Editorial close-up of the 7'-0\" warm greige slab vanity, honed Carrara marble top, Kohler Verticyl undermount sink in west bay, Polished Nickel Avalon wall faucet, frameless mirror, sconces, and Window W4."
+    },
+    {
+      "id": "cam03_bathtub_page7_hero",
+      "title": "Freestanding Oval Tub & East Octagonal Window (Page 7 Spa Hero)",
+      "type": "PERSP",
+      "location_m": [
+        10.95,
+        1.82,
+        1.34
+      ],
+      "target_m": [
+        12.7,
+        0.45,
+        0.92
+      ],
+      "focal_length_mm": 24.0,
+      "ortho_scale_m": null,
+      "shift_y": 0.01,
+      "ceiling_visible": true,
+      "subject": "Freestanding matte-white oval soaking tub in the SE 5'-2\" bay framed by the East Octagonal Window W5, honed limestone dado, ivory zellige wet wall, and Style 1 Avalon tub filler."
+    },
+    {
+      "id": "cam04_walkin_shower_style1",
+      "title": "4'-6\" Walk-In Glass Shower & Style 1 Avalon Fixtures",
+      "type": "PERSP",
+      "location_m": [
+        12.05,
+        1.72,
+        1.42
+      ],
+      "target_m": [
+        10.85,
+        0.45,
+        1.32
+      ],
+      "focal_length_mm": 22.0,
+      "ortho_scale_m": null,
+      "shift_y": 0.01,
+      "ceiling_visible": true,
+      "subject": "Open walk-in shower with 3'-0\" frameless clear glass screen, ivory zellige tile walls, recessed lit niche, Avalon 6\" showerhead on south wall, and StyleTherm valve on west partition."
+    },
+    {
+      "id": "cam05_toilet_ne_corner",
+      "title": "NE Corner Wall-Hung Toto EP Toilet & Geberit Sigma 20",
+      "type": "PERSP",
+      "location_m": [
+        11.85,
+        1.15,
+        1.32
+      ],
+      "target_m": [
+        12.92,
+        2.38,
+        0.85
+      ],
+      "focal_length_mm": 28.0,
+      "ortho_scale_m": null,
+      "shift_y": 0.01,
+      "ceiling_visible": true,
+      "subject": "NE corner 2'-8\" toilet zone with floating Toto EP WASHLET+ S5 wall-hung toilet on north wall, Geberit Sigma 20 brushed/polished nickel flush plate, east-wall remote & TP holder, and east edge of vanity."
+    },
+    {
+      "id": "cam06_walkthrough_closet",
+      "title": "5'-1\" Walk-Through Closet (Wardrobes, Dresser & W3)",
+      "type": "PERSP",
+      "location_m": [
+        8.7,
+        1.06,
+        1.38
+      ],
+      "target_m": [
+        10.45,
+        1.56,
+        1.14
+      ],
+      "focal_length_mm": 20.0,
+      "ortho_scale_m": null,
+      "shift_y": 0.02,
+      "ceiling_visible": true,
+      "subject": "Walk-through closet from stair landing showing full-height south wardrobe run (right), north hanging closet & built-in oak-top dresser beneath Window W3 (left), oak plank floor, and 2'-4\" bath doorway ahead."
+    },
+    {
+      "id": "cam07_full_floor_front_to_back",
+      "title": "Full-Floor Axial View (Bedroom -> Closet -> Bath)",
+      "type": "PERSP",
+      "location_m": [
+        2.45,
+        1.75,
+        1.42
+      ],
+      "target_m": [
+        10.2,
+        1.35,
+        1.25
+      ],
+      "focal_length_mm": 24.0,
+      "ortho_scale_m": null,
+      "shift_y": 0.02,
+      "ceiling_visible": true,
+      "subject": "Full-floor axial vista from the open primary bedroom past the stair landing through the walk-through closet into the renovated 9'-8\" primary bathroom."
+    },
+    {
+      "id": "cam08_bedroom_open_south_wall",
+      "title": "Primary Bedroom (Open South Wall \u2014 No Front Cabinetry in 2B)",
+      "type": "PERSP",
+      "location_m": [
+        5.55,
+        2.45,
+        1.44
+      ],
+      "target_m": [
+        1.85,
+        1.35,
+        1.15
+      ],
+      "focal_length_mm": 24.0,
+      "ortho_scale_m": null,
+      "shift_y": 0.02,
+      "ceiling_visible": true,
+      "subject": "Primary bedroom view confirming Option 2B's clean open south wall (no front wardrobes or desk), King bed, NW roof eave & skylight W2, and West quarter-arch window W1."
+    },
+    {
+      "id": "cam09_dollhouse_axonometric",
+      "title": "45-Degree Architectural Dollhouse Cutaway (Option 2B)",
+      "type": "PERSP",
+      "location_m": [
+        6.6,
+        -8.8,
+        10.5
+      ],
+      "target_m": [
+        6.68,
+        1.85,
+        0.85
+      ],
+      "focal_length_mm": 38.0,
+      "ortho_scale_m": null,
+      "shift_y": 0.0,
+      "ceiling_visible": false,
+      "subject": "Full-floor 45-degree architectural dollhouse cutaway of Option 2B with ceiling and upper south wall hidden."
+    },
+    {
+      "id": "cam10_topdown_orthographic_plan",
+      "title": "Top-Down 3D Orthographic Floorplan (Matches Page 13 1:1)",
+      "type": "ORTHO",
+      "location_m": [
+        6.68,
+        2.15,
+        12.0
+      ],
+      "target_m": [
+        6.68,
+        2.15,
+        0.0
+      ],
+      "focal_length_mm": null,
+      "ortho_scale_m": 14.8,
+      "shift_y": 0.0,
+      "ceiling_visible": false,
+      "subject": "Exact top-down orthographic 3D plan of Option 2B matching Page 13 orientation 1:1."
+    }
+  ]
+}
