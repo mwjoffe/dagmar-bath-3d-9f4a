@@ -4,15 +4,27 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Dagmar Primary Suite &amp; Bath — Option 1A Interactive 3D Studio</title>
+    <script>
+      // If a cached page points at an old, deleted JS/CSS bundle, reload once with a cache-buster.
+      window.addEventListener('error', function (e) {
+        var t = e.target;
+        if (!t || (t.tagName !== 'SCRIPT' && t.tagName !== 'LINK')) return;
+        if (sessionStorage.getItem('dagmar-reloaded')) return;
+        sessionStorage.setItem('dagmar-reloaded', '1');
+        var u = new URL(location.href);
+        u.searchParams.set('v', Date.now());
+        location.replace(u.toString());
+      }, true);
+    </script>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
       href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap"
       rel="stylesheet"
     />
-    <script type="module" crossorigin src="./assets/index-DIF69fTB.js"></script>
+    <script type="module" crossorigin src="./assets/index-Cdnw7XXN.js"></script>
     <link rel="modulepreload" crossorigin href="./assets/three-9RkajYrU.js">
-    <link rel="stylesheet" crossorigin href="./assets/index-DuxVwZ1i.css">
+    <link rel="stylesheet" crossorigin href="./assets/index-Bm-TWWx1.css">
   </head>
   <body>
     <div id="app">
