@@ -22,9 +22,9 @@
       href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap"
       rel="stylesheet"
     />
-    <script type="module" crossorigin src="./assets/index-998ExbMY.js"></script>
+    <script type="module" crossorigin src="./assets/index-BpkndKm5.js"></script>
     <link rel="modulepreload" crossorigin href="./assets/three-D-dSPchv.js">
-    <link rel="stylesheet" crossorigin href="./assets/index-CMIqq1yV.css">
+    <link rel="stylesheet" crossorigin href="./assets/index-D0421TWR.css">
   </head>
   <body>
     <div id="app">
@@ -137,6 +137,21 @@
 
         <!-- PANE A: Studio Navigation, Lighting, Post-Processing & Cutaways -->
         <div id="pane-studio-view">
+          <!-- Curated Design Looks (Option 1A) -->
+          <section id="studio-curated-looks-group" class="control-group">
+            <div class="control-label">
+              <span>Curated Design Looks</span>
+              <button id="btn-customize-look" class="ghost-link" type="button">Customize →</button>
+            </div>
+            <div
+              id="studio-curated-looks-grid"
+              class="curated-looks-grid"
+              role="radiogroup"
+              aria-label="Curated Design Looks"
+            ></div>
+            <div id="studio-active-look-note" class="curated-look-note"></div>
+          </section>
+
           <!-- Navigation Mode -->
           <section class="control-group">
             <div class="control-label">Navigation Mode</div>
@@ -260,6 +275,20 @@
 
           <!-- Active Option 1A Component Editor -->
           <div id="editor-1a-body">
+            <!-- Curated Starting Looks (1-click preset, then customize any component below) -->
+            <section id="editor-curated-looks-group" class="control-group">
+              <div class="control-label">
+                <span>Curated Design Looks</span>
+                <span id="editor-look-status" class="control-meta">SD1 Schemes</span>
+              </div>
+              <div
+                id="editor-curated-looks-grid"
+                class="curated-looks-grid"
+                role="radiogroup"
+                aria-label="Curated Design Looks"
+              ></div>
+            </section>
+
             <div class="pick-hint-banner">
               <span class="pick-pulse-dot" aria-hidden="true"></span>
               <span><strong>3D Click-to-Select active</strong> — click any surface in 3D or choose below</span>
