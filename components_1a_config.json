@@ -1,9 +1,105 @@
 {
   "schema_version": "1.0",
   "option": "1A",
-  "title": "Dagmar Bathroom Renovation — Option 1A Editable Component Specification",
+  "title": "Dagmar Bathroom Renovation \u2014 Option 1A Editable Component Specification",
   "description": "Edit 'second_sink_enabled' or any component's 'material', 'visible', or 'enabled' fields, then run blender/build_and_render.py --config blender/components_1a_config.json (or load/export from the 3D Web Studio).",
   "second_sink_enabled": true,
+  "variants": {
+    "tub_style": {
+      "label": "Tub Style",
+      "options": [
+        {
+          "id": "builtin_travertine",
+          "label": "Built-In Travertine"
+        },
+        {
+          "id": "freestanding_oval",
+          "label": "Freestanding Oval"
+        }
+      ],
+      "default": "builtin_travertine",
+      "selected": "builtin_travertine"
+    },
+    "sink_style": {
+      "label": "Sink Style",
+      "options": [
+        {
+          "id": "carved_apron",
+          "label": "Carved Marble Apron"
+        },
+        {
+          "id": "undermount_verticyl",
+          "label": "Kohler Verticyl Undermount"
+        }
+      ],
+      "default": "carved_apron",
+      "selected": "carved_apron"
+    },
+    "faucet_style": {
+      "label": "Faucet Style",
+      "options": [
+        {
+          "id": "avalon_style1",
+          "label": "Style 1 Avalon"
+        },
+        {
+          "id": "brodware_yokato_style2",
+          "label": "Style 2 Brodware Yokato"
+        },
+        {
+          "id": "studio_ore_style3",
+          "label": "Style 3 Studio Ore"
+        }
+      ],
+      "default": "avalon_style1",
+      "selected": "avalon_style1"
+    },
+    "mirror_style": {
+      "label": "Mirror Style",
+      "options": [
+        {
+          "id": "mirror_cabinets",
+          "label": "Mirror Cabinets"
+        },
+        {
+          "id": "oak_framed",
+          "label": "Tall Oak-Framed Mirrors"
+        }
+      ],
+      "default": "mirror_cabinets",
+      "selected": "mirror_cabinets"
+    },
+    "flush_plate": {
+      "label": "Flush Plate",
+      "options": [
+        {
+          "id": "current",
+          "label": "Current Rectangular Plate"
+        },
+        {
+          "id": "geberit_sigma20",
+          "label": "Geberit Sigma 20"
+        }
+      ],
+      "default": "current",
+      "selected": "current"
+    },
+    "vanity_front": {
+      "label": "Vanity Front",
+      "options": [
+        {
+          "id": "handleless",
+          "label": "Handleless Drawers"
+        },
+        {
+          "id": "flat_panel_knobs",
+          "label": "Flat Panel + Knobs"
+        }
+      ],
+      "default": "handleless",
+      "selected": "handleless"
+    }
+  },
   "material_catalog": {
     "calacatta_viola": {
       "label": "Calacatta Viola Breccia Marble",
@@ -21,7 +117,7 @@
       "swatch_hex": "#A89680"
     },
     "checkerboard_stone_floor": {
-      "label": "45° Viola & Travertine Checkerboard",
+      "label": "45\u00b0 Viola & Travertine Checkerboard",
       "category": "stone",
       "swatch_hex": "#B49B88"
     },
@@ -41,12 +137,12 @@
       "swatch_hex": "#C8BBA6"
     },
     "zellige_ivory": {
-      "label": "2\"×6\" Handmade Ivory Zellige",
+      "label": "2\"\u00d76\" Handmade Ivory Zellige",
       "category": "tile",
       "swatch_hex": "#EAE5DC"
     },
     "zellige_square_sand": {
-      "label": "4\"×4\" Moroccan Sand Zellige",
+      "label": "4\"\u00d74\" Moroccan Sand Zellige",
       "category": "tile",
       "swatch_hex": "#C9B8A5"
     },
@@ -129,6 +225,91 @@
       "label": "Sheer Oatmeal Belgian Flax Linen",
       "category": "textile",
       "swatch_hex": "#DFD6C7"
+    },
+    "rosso_levanto": {
+      "label": "Rosso Levanto",
+      "category": "stone",
+      "swatch_hex": "#5A2A2E"
+    },
+    "breccia_pernice": {
+      "label": "Breccia Pernice",
+      "category": "stone",
+      "swatch_hex": "#C6A98E"
+    },
+    "verde_alpi": {
+      "label": "Verde Alpi",
+      "category": "stone",
+      "swatch_hex": "#5F6B64"
+    },
+    "calacatta_verde": {
+      "label": "Calacatta Verde",
+      "category": "stone",
+      "swatch_hex": "#E4E6E3"
+    },
+    "aqua_onyx": {
+      "label": "Aqua Onyx",
+      "category": "stone",
+      "swatch_hex": "#9FD3D1"
+    },
+    "zellige_square_blush": {
+      "label": "4\"\u00d74\" Blush Zellige",
+      "category": "tile",
+      "swatch_hex": "#DCC4B0"
+    },
+    "zellige_square_gray": {
+      "label": "4\"\u00d74\" Gray-White Zellige",
+      "category": "tile",
+      "swatch_hex": "#D3D6D7"
+    },
+    "zellige_square_white": {
+      "label": "4\"\u00d74\" White Zellige",
+      "category": "tile",
+      "swatch_hex": "#EEE9E2"
+    },
+    "stacked_tile_matte_white": {
+      "label": "1.5\"\u00d79\" Matte White Stack",
+      "category": "tile",
+      "swatch_hex": "#ECE8E1"
+    },
+    "wavy_marble_floor": {
+      "label": "Wavy Rosso & Cream Marble",
+      "category": "stone",
+      "swatch_hex": "#B08868"
+    },
+    "palladiana_floor": {
+      "label": "Palladiana Crazy Paving",
+      "category": "stone",
+      "swatch_hex": "#A8988A"
+    },
+    "terrazzo_floor": {
+      "label": "Speckled Cream Terrazzo",
+      "category": "stone",
+      "swatch_hex": "#D6CAB5"
+    },
+    "blush_plaster": {
+      "label": "Blush Tadelakt Plaster",
+      "category": "plaster",
+      "swatch_hex": "#DDC6B2"
+    },
+    "polished_brass_uncoated": {
+      "label": "Polished Brass, Uncoated",
+      "category": "metal",
+      "swatch_hex": "#D8B46A"
+    },
+    "rumbled_brass_organic": {
+      "label": "Rumbled Brass Organic",
+      "category": "metal",
+      "swatch_hex": "#9A8655"
+    },
+    "matte_black": {
+      "label": "Matte Black",
+      "category": "metal",
+      "swatch_hex": "#1F1F1F"
+    },
+    "walnut_wood": {
+      "label": "Warm Walnut",
+      "category": "millwork",
+      "swatch_hex": "#6E4A33"
     }
   },
   "components": {
@@ -145,7 +326,8 @@
         "ribbed_honey_oak",
         "cabinetry_oak",
         "cabinetry_front_white",
-        "travertine_veincut"
+        "travertine_veincut",
+        "walnut_wood"
       ]
     },
     "vanity_counter_sinks": {
@@ -161,12 +343,17 @@
         "carrara_marble",
         "travertine_veincut",
         "limestone_dado",
-        "chiseled_limestone_wall"
+        "chiseled_limestone_wall",
+        "rosso_levanto",
+        "breccia_pernice",
+        "verde_alpi",
+        "calacatta_verde",
+        "aqua_onyx"
       ]
     },
     "vanity_sink_west": {
       "id": "vanity_sink_west",
-      "label": "Second Sink, Faucet & Mirror — West Bay",
+      "label": "Second Sink, Faucet & Mirror \u2014 West Bay",
       "group": "Vanity Zone",
       "type": "feature_toggle",
       "enabled": true,
@@ -181,14 +368,24 @@
     },
     "vanity_mirrors": {
       "id": "vanity_mirrors",
-      "label": "Vanity Mirror Medicine Cabinets",
+      "label": "Vanity Mirrors & Frame Finish",
       "group": "Vanity Zone",
       "material": "mirror",
       "default_material": "mirror",
       "visible": true,
       "toggleable_visibility": true,
       "available_materials": [
-        "mirror"
+        "mirror",
+        "ribbed_honey_oak",
+        "walnut_wood",
+        "cabinetry_oak",
+        "cabinetry_greige",
+        "cabinetry_front_white",
+        "aged_brass",
+        "polished_brass_uncoated",
+        "rumbled_brass_organic",
+        "matte_black",
+        "polished_nickel"
       ]
     },
     "vanity_feature_wall": {
@@ -206,7 +403,17 @@
         "zellige_square_sand",
         "limewash_plaster",
         "calacatta_viola",
-        "carrara_marble"
+        "carrara_marble",
+        "rosso_levanto",
+        "breccia_pernice",
+        "verde_alpi",
+        "calacatta_verde",
+        "aqua_onyx",
+        "zellige_square_blush",
+        "zellige_square_gray",
+        "zellige_square_white",
+        "stacked_tile_matte_white",
+        "blush_plaster"
       ]
     },
     "builtin_tub": {
@@ -224,7 +431,11 @@
         "limestone_dado",
         "chiseled_limestone_wall",
         "zellige_ivory",
-        "zellige_square_sand"
+        "zellige_square_sand",
+        "rosso_levanto",
+        "breccia_pernice",
+        "verde_alpi",
+        "calacatta_verde"
       ]
     },
     "builtin_tub_basin": {
@@ -258,7 +469,15 @@
         "chiseled_limestone_wall",
         "zellige_ivory",
         "zellige_square_sand",
-        "limewash_plaster"
+        "limewash_plaster",
+        "rosso_levanto",
+        "breccia_pernice",
+        "verde_alpi",
+        "calacatta_verde",
+        "zellige_square_blush",
+        "zellige_square_gray",
+        "zellige_square_white",
+        "stacked_tile_matte_white"
       ]
     },
     "tub_curtain": {
@@ -287,7 +506,8 @@
         "cabinetry_oak",
         "cabinetry_greige",
         "travertine_veincut",
-        "dark_metal_accent"
+        "dark_metal_accent",
+        "walnut_wood"
       ]
     },
     "shower_glass": {
@@ -317,7 +537,11 @@
         "travertine_veincut",
         "calacatta_viola",
         "carrara_marble",
-        "chiseled_limestone_wall"
+        "chiseled_limestone_wall",
+        "zellige_square_blush",
+        "zellige_square_gray",
+        "zellige_square_white",
+        "stacked_tile_matte_white"
       ]
     },
     "toilet_fixture": {
@@ -349,7 +573,11 @@
         "chiseled_limestone_wall",
         "limewash_plaster",
         "calacatta_viola",
-        "carrara_marble"
+        "carrara_marble",
+        "zellige_square_blush",
+        "zellige_square_gray",
+        "zellige_square_white",
+        "stacked_tile_matte_white"
       ]
     },
     "bath_fixtures_metal": {
@@ -364,12 +592,15 @@
         "aged_brass",
         "polished_nickel",
         "brushed_nickel",
-        "dark_metal_accent"
+        "dark_metal_accent",
+        "polished_brass_uncoated",
+        "rumbled_brass_organic",
+        "matte_black"
       ]
     },
     "bath_floor": {
       "id": "bath_floor",
-      "label": "Bathroom Stone Floor & Skirting",
+      "label": "Bathroom Stone Floor",
       "group": "Bathroom Surfaces & Hardware",
       "material": "checkerboard_stone_floor",
       "default_material": "checkerboard_stone_floor",
@@ -380,7 +611,40 @@
         "travertine_veincut",
         "limestone_floor",
         "carrara_marble",
-        "calacatta_viola"
+        "calacatta_viola",
+        "rosso_levanto",
+        "breccia_pernice",
+        "verde_alpi",
+        "calacatta_verde",
+        "wavy_marble_floor",
+        "palladiana_floor",
+        "terrazzo_floor"
+      ]
+    },
+    "bath_skirting": {
+      "id": "bath_skirting",
+      "label": "Bathroom Stone Baseboard Skirting",
+      "group": "envelope_millwork",
+      "material": "calacatta_viola",
+      "default_material": "calacatta_viola",
+      "visible": true,
+      "toggleable_visibility": true,
+      "available_materials": [
+        "calacatta_viola",
+        "carrara_marble",
+        "travertine_veincut",
+        "limestone_dado",
+        "chiseled_limestone_wall",
+        "rosso_levanto",
+        "breccia_pernice",
+        "verde_alpi",
+        "calacatta_verde",
+        "aqua_onyx",
+        "blush_plaster",
+        "limewash_plaster",
+        "cabinetry_front_white",
+        "ribbed_honey_oak",
+        "walnut_wood"
       ]
     },
     "bath_dry_walls": {
@@ -397,7 +661,12 @@
         "chiseled_limestone_wall",
         "travertine_veincut",
         "zellige_ivory",
-        "zellige_square_sand"
+        "zellige_square_sand",
+        "zellige_square_blush",
+        "zellige_square_gray",
+        "zellige_square_white",
+        "stacked_tile_matte_white",
+        "blush_plaster"
       ]
     },
     "pocket_door": {
@@ -428,7 +697,8 @@
         "ribbed_honey_oak",
         "cabinetry_oak",
         "cabinetry_greige",
-        "cabinetry_front_white"
+        "cabinetry_front_white",
+        "walnut_wood"
       ]
     },
     "east_spa_counters": {
@@ -444,7 +714,12 @@
         "carrara_marble",
         "travertine_veincut",
         "limestone_dado",
-        "ribbed_honey_oak"
+        "ribbed_honey_oak",
+        "rosso_levanto",
+        "breccia_pernice",
+        "verde_alpi",
+        "calacatta_verde",
+        "aqua_onyx"
       ]
     },
     "front_bedroom_wardrobes": {
@@ -459,7 +734,8 @@
         "cabinetry_front_white",
         "cabinetry_greige",
         "cabinetry_oak",
-        "ribbed_honey_oak"
+        "ribbed_honey_oak",
+        "walnut_wood"
       ]
     },
     "front_bedroom_desk": {
@@ -474,7 +750,8 @@
         "cabinetry_oak",
         "ribbed_honey_oak",
         "cabinetry_front_white",
-        "cabinetry_greige"
+        "cabinetry_greige",
+        "walnut_wood"
       ]
     }
   },

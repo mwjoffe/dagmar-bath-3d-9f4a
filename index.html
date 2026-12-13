@@ -22,9 +22,9 @@
       href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap"
       rel="stylesheet"
     />
-    <script type="module" crossorigin src="./assets/index-BaG0R1rC.js"></script>
-    <link rel="modulepreload" crossorigin href="./assets/three-9RkajYrU.js">
-    <link rel="stylesheet" crossorigin href="./assets/index-B01CAbNc.css">
+    <script type="module" crossorigin src="./assets/index-998ExbMY.js"></script>
+    <link rel="modulepreload" crossorigin href="./assets/three-D-dSPchv.js">
+    <link rel="stylesheet" crossorigin href="./assets/index-CMIqq1yV.css">
   </head>
   <body>
     <div id="app">
@@ -265,16 +265,20 @@
               <span><strong>3D Click-to-Select active</strong> — click any surface in 3D or choose below</span>
             </div>
 
-            <!-- Live Dual Sinks vs Single Sink Toggle -->
-            <section class="control-group">
+            <!-- Layout & Fixture Style: Dual/Single sink + config-driven variant selectors -->
+            <section id="layout-fixture-style" class="control-group">
               <div class="control-label">
-                <span>Floating Vanity Layout</span>
-                <span class="control-meta">West Bay</span>
+                <span>Layout &amp; Fixture Style</span>
+                <span id="variant-count-meta" class="control-meta">West Bay</span>
               </div>
-              <div class="segmented" role="group" aria-label="Floating Vanity Sink Count">
-                <button id="sink-mode-dual" class="seg-btn active" type="button">Dual Sinks (W + E)</button>
-                <button id="sink-mode-single" class="seg-btn" type="button">Single Sink (East)</button>
+              <div class="variant-row">
+                <div class="variant-row-label">Floating Vanity Layout</div>
+                <div class="segmented" role="group" aria-label="Floating Vanity Sink Count">
+                  <button id="sink-mode-dual" class="seg-btn active" type="button">Dual Sinks (W + E)</button>
+                  <button id="sink-mode-single" class="seg-btn" type="button">Single Sink (East)</button>
+                </div>
               </div>
+              <div id="variant-selectors" class="variant-selectors hidden"></div>
             </section>
 
             <!-- Searchable & Grouped Component Selector -->
