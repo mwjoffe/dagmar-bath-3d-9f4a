@@ -10,14 +10,23 @@
       href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap"
       rel="stylesheet"
     />
-    <script type="module" crossorigin src="./assets/index-Duh1eh2o.js"></script>
-    <link rel="modulepreload" crossorigin href="./assets/three-DFv21qWn.js">
-    <link rel="stylesheet" crossorigin href="./assets/index-C6kIEw-a.css">
+    <script type="module" crossorigin src="./assets/index-DIF69fTB.js"></script>
+    <link rel="modulepreload" crossorigin href="./assets/three-9RkajYrU.js">
+    <link rel="stylesheet" crossorigin href="./assets/index-DuxVwZ1i.css">
   </head>
   <body>
     <div id="app">
       <!-- WebGL Viewport -->
       <div id="viewport" aria-label="Interactive 3D Architectural Model"></div>
+
+      <!-- 3D Hover Component Tooltip (Edit Mode) -->
+      <div id="component-hover-tip" class="component-hover-tip hidden" role="tooltip" aria-hidden="true">
+        <span class="hover-tip-dot"></span>
+        <span id="component-hover-label">Click to edit component</span>
+      </div>
+
+      <!-- Subtle Toast Notification -->
+      <div id="studio-toast" class="studio-toast hidden" role="status" aria-live="polite"></div>
 
       <!-- Loading Overlay -->
       <div id="loader" class="loader" role="status" aria-live="polite">
@@ -42,19 +51,28 @@
         </div>
 
         <div class="topbar-actions">
-          <button id="btn-open-renders" class="pill-btn pill-btn-accent" type="button" title="Inspect Cycles Metal Renders & Plans (G)">
+          <button id="btn-toggle-editor" class="pill-btn" type="button" title="Live 3D Component &amp; Finish Editor (E)">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+              <path d="M12 3l9 4.5-9 4.5-9-4.5L12 3z" />
+              <path d="M3 12l9 4.5 9-4.5" />
+              <path d="M3 16.5L12 21l9-4.5" />
+            </svg>
+            <span>Edit Components</span>
+            <span id="topbar-override-badge" class="pill-count hidden">0</span>
+          </button>
+          <button id="btn-open-renders" class="pill-btn pill-btn-accent" type="button" title="Inspect Cycles Metal Renders &amp; Plans (G)">
             <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
               <rect x="3" y="4" width="18" height="16" rx="2" />
               <circle cx="8.5" cy="9.5" r="1.5" />
               <path d="M21 15l-5-5L5 20" />
             </svg>
-            <span>Cycles Photo Studio</span>
+            <span class="hide-sm">Cycles Photo Studio</span>
           </button>
           <button id="btn-open-specs" class="pill-btn" type="button" title="Architectural Specifications (I)">
             <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
               <path d="M4 6h16M4 12h16M4 18h10" />
             </svg>
-            <span id="btn-specs-label">Option 1A Specs</span>
+            <span id="btn-specs-label" class="hide-sm">Option 1A Specs</span>
           </button>
           <button id="btn-toggle-sidebar" class="pill-btn pill-btn-icon" type="button" aria-expanded="true" title="Toggle Architectural Controls (C)">
             <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
@@ -65,7 +83,7 @@
               <line x1="4" y1="17" x2="20" y2="17" />
               <circle cx="10" cy="17" r="2" fill="currentColor" />
             </svg>
-            <span class="hide-sm">Controls</span>
+            <span class="hide-sm">Studio</span>
           </button>
         </div>
       </header>
@@ -77,7 +95,7 @@
         <button id="btn-exit-walkthrough" class="hud-exit" type="button">Return to Orbit</button>
       </div>
 
-      <!-- Collapsible Right Controls Panel -->
+      <!-- Collapsible Right Controls & Component Editor Panel -->
       <aside id="controls-panel" class="controls-panel" aria-label="Architectural Controls">
         <div class="panel-header">
           <span class="panel-eyebrow">Architectural Studio</span>
@@ -91,102 +109,243 @@
             <button id="option-1a" class="seg-btn active" type="button" aria-pressed="true">Option 1A</button>
             <button id="option-2b" class="seg-btn" type="button" aria-pressed="false">Option 2B</button>
           </div>
-          <div id="option-summary" class="option-summary">Built-in travertine tub · Viola vanity · Ribbed oak · 15'-4" millwork</div>
+          <div id="option-summary" class="option-summary">Dual-sink Viola vanity · Built-in travertine tub · Ribbed oak · 15'-4" millwork</div>
         </section>
 
-        <!-- Navigation Mode -->
-        <section class="control-group">
-          <div class="control-label">Navigation Mode</div>
-          <div class="segmented" role="group" aria-label="Navigation Mode">
-            <button id="mode-orbit" class="seg-btn active" type="button">Orbit 3D</button>
-            <button id="mode-walk" class="seg-btn" type="button">Walkthrough</button>
-          </div>
-        </section>
-
-        <!-- Lighting Mood -->
-        <section class="control-group">
-          <div class="control-label">Lighting Mood</div>
-          <div class="segmented" role="group" aria-label="Lighting Mood">
-            <button id="mood-day" class="seg-btn active" type="button">Natural Daylight</button>
-            <button id="mood-evening" class="seg-btn" type="button">2700K Spa Evening</button>
-          </div>
-        </section>
-
-        <!-- Style 1 Metal Finish -->
-        <section class="control-group">
-          <div class="control-label">Fixture Metal Finish <span class="control-meta">Live PBR</span></div>
-          <div class="finish-grid" role="group" aria-label="Fixture Metal Finish">
-            <button id="finish-brass" class="finish-btn active" type="button">
-              <span class="swatch swatch-brass" aria-hidden="true"></span>
-              <span class="finish-copy">
-                <strong>Aged Brass</strong>
-                <small>Brushed · 1A Primary</small>
-              </span>
-            </button>
-            <button id="finish-nickel" class="finish-btn" type="button">
-              <span class="swatch swatch-nickel" aria-hidden="true"></span>
-              <span class="finish-copy">
-                <strong>Polished Nickel</strong>
-                <small>PVD · Live Toggle</small>
-              </span>
-            </button>
-          </div>
-        </section>
-
-        <!-- Cutaway Layers -->
-        <section class="control-group">
-          <div class="control-label">Cutaway Layers</div>
-          <div class="toggle-list">
-            <label class="toggle-row">
-              <span class="toggle-info">
-                <strong>Roof &amp; Ceiling</strong>
-                <small>Shed roof &amp; vaulted attic</small>
-              </span>
-              <input id="toggle-ceiling" type="checkbox" checked />
-              <span class="switch" aria-hidden="true"></span>
-            </label>
-            <label class="toggle-row">
-              <span class="toggle-info">
-                <strong>South Wall</strong>
-                <small>Opens shower, WC &amp; millwork</small>
-              </span>
-              <input id="toggle-south-wall" type="checkbox" checked />
-              <span class="switch" aria-hidden="true"></span>
-            </label>
-            <label class="toggle-row">
-              <span class="toggle-info">
-                <strong>Bath Entry Door</strong>
-                <small>Inward leaf at bath threshold</small>
-              </span>
-              <input id="toggle-entry-door" type="checkbox" />
-              <span class="switch" aria-hidden="true"></span>
-            </label>
-            <label class="toggle-row">
-              <span class="toggle-info">
-                <strong>Exterior Context</strong>
-                <small>Cedar fence, brick &amp; foliage</small>
-              </span>
-              <input id="toggle-exterior" type="checkbox" checked />
-              <span class="switch" aria-hidden="true"></span>
-            </label>
-          </div>
-        </section>
-
-        <!-- Current View Quick Action -->
-        <section class="control-group control-group-footer">
-          <button id="btn-view-current-cycles" class="full-cta" type="button">
-            <span>Inspect Active View in 2400×1600 Cycles</span>
-            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-              <path d="M5 12h14M13 5l7 7-7 7" />
-            </svg>
+        <!-- Primary Sidebar Mode Switcher: Studio & Lighting vs Edit Components -->
+        <div class="panel-mode-tabs segmented" role="tablist" aria-label="Panel Mode">
+          <button id="tab-studio-view" class="seg-btn active" type="button" role="tab" aria-selected="true">
+            Studio &amp; Light
           </button>
-          <div class="shortcut-footer">
-            <span><kbd>1</kbd>–<kbd>0</kbd> Views</span>
-            <span><kbd>O</kbd> 1A/2B</span>
-            <span><kbd>G</kbd> Studio</span>
-            <span><kbd>W</kbd> Walk</span>
+          <button id="tab-edit-components" class="seg-btn seg-btn-with-badge" type="button" role="tab" aria-selected="false">
+            <span>Edit Components</span>
+            <span id="tab-override-badge" class="inline-count hidden">0</span>
+          </button>
+        </div>
+
+        <!-- PANE A: Studio Navigation, Lighting, Post-Processing & Cutaways -->
+        <div id="pane-studio-view">
+          <!-- Navigation Mode -->
+          <section class="control-group">
+            <div class="control-label">Navigation Mode</div>
+            <div class="segmented" role="group" aria-label="Navigation Mode">
+              <button id="mode-orbit" class="seg-btn active" type="button">Orbit 3D</button>
+              <button id="mode-walk" class="seg-btn" type="button">Walkthrough</button>
+            </div>
+          </section>
+
+          <!-- Lighting Mood + Studio Finish AO -->
+          <section class="control-group">
+            <div class="control-label">Lighting &amp; Render Finish</div>
+            <div class="segmented" role="group" aria-label="Lighting Mood">
+              <button id="mood-day" class="seg-btn active" type="button">Natural Daylight</button>
+              <button id="mood-evening" class="seg-btn" type="button">2700K Spa Evening</button>
+            </div>
+            <div class="toggle-list" style="margin-top: 7px;">
+              <label class="toggle-row">
+                <span class="toggle-info">
+                  <strong>Enhanced AO / Studio Finish</strong>
+                  <small id="studio-finish-sub">GTAO contact shadows &amp; ACES filmic</small>
+                </span>
+                <input id="toggle-studio-finish" type="checkbox" checked />
+                <span class="switch" aria-hidden="true"></span>
+              </label>
+            </div>
+          </section>
+
+          <!-- Style 1 Metal Finish -->
+          <section class="control-group">
+            <div class="control-label">Fixture Metal Finish <span class="control-meta">Live PBR</span></div>
+            <div class="finish-grid" role="group" aria-label="Fixture Metal Finish">
+              <button id="finish-brass" class="finish-btn active" type="button">
+                <span class="swatch swatch-brass" aria-hidden="true"></span>
+                <span class="finish-copy">
+                  <strong>Aged Brass</strong>
+                  <small>Brushed · 1A Primary</small>
+                </span>
+              </button>
+              <button id="finish-nickel" class="finish-btn" type="button">
+                <span class="swatch swatch-nickel" aria-hidden="true"></span>
+                <span class="finish-copy">
+                  <strong>Polished Nickel</strong>
+                  <small>PVD · Live Toggle</small>
+                </span>
+              </button>
+            </div>
+          </section>
+
+          <!-- Cutaway Layers -->
+          <section class="control-group">
+            <div class="control-label">Cutaway Layers</div>
+            <div class="toggle-list">
+              <label class="toggle-row">
+                <span class="toggle-info">
+                  <strong>Roof &amp; Ceiling</strong>
+                  <small>Shed roof &amp; vaulted attic</small>
+                </span>
+                <input id="toggle-ceiling" type="checkbox" checked />
+                <span class="switch" aria-hidden="true"></span>
+              </label>
+              <label class="toggle-row">
+                <span class="toggle-info">
+                  <strong>South Wall</strong>
+                  <small>Opens shower, WC &amp; millwork</small>
+                </span>
+                <input id="toggle-south-wall" type="checkbox" checked />
+                <span class="switch" aria-hidden="true"></span>
+              </label>
+              <label class="toggle-row">
+                <span class="toggle-info">
+                  <strong>Bath Entry Door</strong>
+                  <small>Inward leaf at bath threshold</small>
+                </span>
+                <input id="toggle-entry-door" type="checkbox" />
+                <span class="switch" aria-hidden="true"></span>
+              </label>
+              <label class="toggle-row">
+                <span class="toggle-info">
+                  <strong>Exterior Context</strong>
+                  <small>Cedar fence, brick &amp; foliage</small>
+                </span>
+                <input id="toggle-exterior" type="checkbox" checked />
+                <span class="switch" aria-hidden="true"></span>
+              </label>
+            </div>
+          </section>
+
+          <!-- Current View Quick Action -->
+          <section class="control-group control-group-footer">
+            <button id="btn-view-current-cycles" class="full-cta" type="button">
+              <span>Inspect Active View in 2400×1600 Cycles</span>
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M5 12h14M13 5l7 7-7 7" />
+              </svg>
+            </button>
+            <div class="shortcut-footer">
+              <span><kbd>1</kbd>–<kbd>0</kbd> Views</span>
+              <span><kbd>E</kbd> Edit</span>
+              <span><kbd>O</kbd> 1A/2B</span>
+              <span><kbd>G</kbd> Studio</span>
+              <span><kbd>W</kbd> Walk</span>
+            </div>
+          </section>
+        </div>
+
+        <!-- PANE B: Option 1A Live Per-Component Inspector & Finish Editor -->
+        <div id="pane-edit-components" class="hidden">
+          <!-- Shown when Option 2B is active -->
+          <div id="editor-2b-notice" class="editor-2b-card hidden">
+            <div class="editor-2b-eyebrow">Option 1A Configurator</div>
+            <p>
+              Live per-component PBR material swapping, Dual/Single sink layout, and Cycles JSON export target
+              <strong>Option 1A</strong>. Your Option 1A edits stay preserved while viewing Option 2B.
+            </p>
+            <button id="btn-switch-1a-from-editor" class="full-cta full-cta-dark" type="button">
+              <span>Switch to Option 1A to Edit</span>
+              <span>→</span>
+            </button>
           </div>
-        </section>
+
+          <!-- Active Option 1A Component Editor -->
+          <div id="editor-1a-body">
+            <div class="pick-hint-banner">
+              <span class="pick-pulse-dot" aria-hidden="true"></span>
+              <span><strong>3D Click-to-Select active</strong> — click any surface in 3D or choose below</span>
+            </div>
+
+            <!-- Live Dual Sinks vs Single Sink Toggle -->
+            <section class="control-group">
+              <div class="control-label">
+                <span>Floating Vanity Layout</span>
+                <span class="control-meta">West Bay</span>
+              </div>
+              <div class="segmented" role="group" aria-label="Floating Vanity Sink Count">
+                <button id="sink-mode-dual" class="seg-btn active" type="button">Dual Sinks (W + E)</button>
+                <button id="sink-mode-single" class="seg-btn" type="button">Single Sink (East)</button>
+              </div>
+            </section>
+
+            <!-- Searchable & Grouped Component Selector -->
+            <section class="control-group">
+              <div class="control-label">
+                <span>Select Component</span>
+                <span id="comp-count-meta" class="control-meta">22 Parts</span>
+              </div>
+              <div class="comp-search-wrap">
+                <input
+                  id="comp-search-input"
+                  class="comp-search-input"
+                  type="search"
+                  placeholder="Filter components (e.g. vanity, tub, zellige)…"
+                  aria-label="Filter Option 1A components"
+                />
+              </div>
+              <select id="comp-select" class="comp-select" aria-label="Option 1A Component List"></select>
+            </section>
+
+            <!-- Selected Component Inspector Card -->
+            <section id="selected-comp-card" class="selected-comp-card">
+              <div class="comp-card-top">
+                <span id="selected-comp-group" class="comp-card-eyebrow">FLOATING VANITY &amp; MIRRORS</span>
+                <div class="comp-card-actions">
+                  <span id="selected-comp-modified" class="comp-mod-tag hidden">Modified</span>
+                  <button id="btn-reset-component" class="ghost-link" type="button">Reset</button>
+                </div>
+              </div>
+              <h3 id="selected-comp-title" class="comp-card-title">Vanity Counter &amp; Dual Marble-Apron Sinks</h3>
+
+              <label id="comp-vis-row" class="toggle-row toggle-row-compact">
+                <span class="toggle-info">
+                  <strong id="comp-vis-label">Visible in 3D Scene</strong>
+                </span>
+                <input id="toggle-comp-visible" type="checkbox" checked />
+                <span class="switch" aria-hidden="true"></span>
+              </label>
+
+              <!-- 1-Click Packed 1024px PBR Swatch Picker -->
+              <div id="comp-finish-section" class="comp-finish-section">
+                <div class="comp-finish-header">
+                  <span id="comp-active-mat-label" class="comp-mat-name">Finish: Calacatta Viola</span>
+                  <div class="mini-filter-pills" role="group" aria-label="Material Filter">
+                    <button id="btn-swatches-rec" class="mini-pill active" type="button">Curated</button>
+                    <button id="btn-swatches-all" class="mini-pill" type="button">All Finishes</button>
+                  </div>
+                </div>
+                <div id="comp-swatch-grid" class="comp-swatch-grid" role="radiogroup" aria-label="Material Finish Swatches"></div>
+              </div>
+
+              <div id="comp-west-sink-note" class="comp-west-note hidden">
+                Toggles the symmetrical West Bay carved marble-apron sink, wall-mounted Avalon faucet, and semi-recessed mirror cabinet against a flat West marble counter wing &amp; upper drawer.
+              </div>
+            </section>
+
+            <!-- Quick Visibility Chips for Architectural & Staging Elements -->
+            <section class="control-group">
+              <div class="control-label">
+                <span>Quick Show / Hide Elements</span>
+              </div>
+              <div id="quick-hide-chips" class="quick-chips-wrap"></div>
+            </section>
+
+            <!-- Export Config JSON, Share URL & Reset All -->
+            <section class="control-group control-group-footer editor-export-footer">
+              <button id="btn-export-config" class="full-cta full-cta-dark" type="button" title="Download components_1a_config.json for headless Blender Cycles rendering">
+                <span>Export components_1a_config.json</span>
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M12 3v12m0 0l-4-4m4 4l4-4M4 19h16" />
+                </svg>
+              </button>
+              <div class="editor-secondary-actions">
+                <button id="btn-share-config" class="secondary-action-btn" type="button" title="Copy shareable URL encoding your active finishes">
+                  Copy Share Link
+                </button>
+                <button id="btn-reset-all-comps" class="secondary-action-btn" type="button" title="Restore all Option 1A default finishes and visibility">
+                  Reset All
+                </button>
+              </div>
+            </section>
+          </div>
+        </div>
       </aside>
 
       <!-- Bottom Camera Filmstrip -->
@@ -215,6 +374,7 @@
               <div class="segmented segmented-compact" role="group" aria-label="Comparison Mode">
                 <button id="cmp-render-only" class="seg-btn active" type="button">Cycles Render</button>
                 <button id="cmp-plan-p10" class="seg-btn" type="button">Option 1A Plan (p.10)</button>
+                <button id="cmp-moodboard" class="seg-btn" type="button">Option 1A Mood Board</button>
                 <button id="cmp-mood-p07" class="seg-btn" type="button">Page 7 Look &amp; Feel</button>
               </div>
               <button id="btn-cycles-contact" class="pill-btn" type="button">Contact Sheet</button>
@@ -288,8 +448,8 @@
               <article class="spec-card">
                 <h3>Option 1A Fixtures &amp; Sanitaryware</h3>
                 <dl class="spec-dl">
-                  <div><dt>Metal Finish</dt><dd>Aged Brushed Brass primary · Polished Nickel (PVD) live-switchable across 1A &amp; 2B</dd></div>
-                  <div><dt>Floating Viola Vanity</dt><dd>Floating 3-bay matte putty-greige vanity (10.4" clearance), 8.5" mitered Calacatta Viola carved marble apron sink, 3-panel mirror cabinet &amp; Avalon TO-V6202-7 wall faucet</dd></div>
+                  <div><dt>Metal Finish</dt><dd>Aged Brushed Brass primary · Polished Nickel (PVD) &amp; 22 PBR finishes live-editable per component</dd></div>
+                  <div><dt>Dual-Sink Viola Vanity</dt><dd>Floating 6'-7" putty-greige vanity (10.4" clearance), twin symmetrical 8.5" mitered Calacatta Viola marble-apron sinks, twin beveled mirror cabinets &amp; dual Avalon TO-V6202-7 wall faucets flanking W3 (live-toggleable to Single Sink)</dd></div>
                   <div><dt>Fluted Walk-In Shower</dt><dd>78" 14mm fluted glass screen w/ 9" curved top corner, clear hinged door w/ turned brass wave pull, travertine niche shelf w/ amber bottles, Avalon 6" showerhead &amp; linear slot drain</dd></div>
                   <div><dt>Built-In Travertine Tub</dt><dd>Wall-to-wall vein-cut travertine tub w/ flush white rectangular basin, 4-piece Avalon gooseneck deck filler &amp; handshower, stacked opal/travertine sconce &amp; 3-legged honey-oak stool</dd></div>
                   <div><dt>Zellige Toilet Alcove</dt><dd>Toto EP WASHLET+ S5 wall-hung (#01 Cotton) + aged brass rectangular dual-flush actuator plate</dd></div>

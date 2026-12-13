@@ -1,0 +1,508 @@
+{
+  "schema_version": "1.0",
+  "option": "1A",
+  "title": "Dagmar Bathroom Renovation — Option 1A Editable Component Specification",
+  "description": "Edit 'second_sink_enabled' or any component's 'material', 'visible', or 'enabled' fields, then run blender/build_and_render.py --config blender/components_1a_config.json (or load/export from the 3D Web Studio).",
+  "second_sink_enabled": true,
+  "material_catalog": {
+    "calacatta_viola": {
+      "label": "Calacatta Viola Breccia Marble",
+      "category": "stone",
+      "swatch_hex": "#7A424D"
+    },
+    "carrara_marble": {
+      "label": "Honed Carrara Marble",
+      "category": "stone",
+      "swatch_hex": "#E6E3DD"
+    },
+    "travertine_veincut": {
+      "label": "Vein-Cut Roman Travertine",
+      "category": "stone",
+      "swatch_hex": "#A89680"
+    },
+    "checkerboard_stone_floor": {
+      "label": "45° Viola & Travertine Checkerboard",
+      "category": "stone",
+      "swatch_hex": "#B49B88"
+    },
+    "limestone_floor": {
+      "label": "24\" Honed Limestone Tile",
+      "category": "stone",
+      "swatch_hex": "#CEC5B8"
+    },
+    "limestone_dado": {
+      "label": "Honed Warm Limestone Slab",
+      "category": "stone",
+      "swatch_hex": "#C9BFB0"
+    },
+    "chiseled_limestone_wall": {
+      "label": "Bush-Hammered Limestone",
+      "category": "stone",
+      "swatch_hex": "#C8BBA6"
+    },
+    "zellige_ivory": {
+      "label": "2\"×6\" Handmade Ivory Zellige",
+      "category": "tile",
+      "swatch_hex": "#EAE5DC"
+    },
+    "zellige_square_sand": {
+      "label": "4\"×4\" Moroccan Sand Zellige",
+      "category": "tile",
+      "swatch_hex": "#C9B8A5"
+    },
+    "limewash_plaster": {
+      "label": "Warm Alabaster Gallery Plaster",
+      "category": "plaster",
+      "swatch_hex": "#EAE5DD"
+    },
+    "drywall_white": {
+      "label": "Crisp Architectural Matte White",
+      "category": "plaster",
+      "swatch_hex": "#F2F0EB"
+    },
+    "cabinetry_greige": {
+      "label": "Matte Putty-Greige Lacquer",
+      "category": "millwork",
+      "swatch_hex": "#9E998F"
+    },
+    "ribbed_honey_oak": {
+      "label": "Quarter-Sawn European Honey Oak",
+      "category": "millwork",
+      "swatch_hex": "#AD916E"
+    },
+    "cabinetry_front_white": {
+      "label": "Warm Gallery White Lacquer",
+      "category": "millwork",
+      "swatch_hex": "#F0EDE7"
+    },
+    "cabinetry_oak": {
+      "label": "Natural Pale White Oak",
+      "category": "millwork",
+      "swatch_hex": "#C2A682"
+    },
+    "aged_brass": {
+      "label": "Aged Patinated Brushed Brass",
+      "category": "metal",
+      "swatch_hex": "#947B52"
+    },
+    "polished_nickel": {
+      "label": "Polished Nickel (PVD)",
+      "category": "metal",
+      "swatch_hex": "#DAD5CC"
+    },
+    "brushed_nickel": {
+      "label": "Brushed Satin Nickel",
+      "category": "metal",
+      "swatch_hex": "#C8C3BA"
+    },
+    "dark_metal_accent": {
+      "label": "Oil-Rubbed Bronze / Matte Black",
+      "category": "metal",
+      "swatch_hex": "#343230"
+    },
+    "matte_white_tub": {
+      "label": "Matte Stone-Resin White",
+      "category": "sanitary",
+      "swatch_hex": "#F6F4EF"
+    },
+    "porcelain_white": {
+      "label": "Glazed Vitreous China White",
+      "category": "sanitary",
+      "swatch_hex": "#F8F8F6"
+    },
+    "reeded_glass": {
+      "label": "14mm Fluted / Reeded Glass",
+      "category": "glass",
+      "swatch_hex": "#C9D8D3"
+    },
+    "shower_glass": {
+      "label": "Crystal-Clear Tempered Glass",
+      "category": "glass",
+      "swatch_hex": "#E2F0EC"
+    },
+    "mirror": {
+      "label": "Beveled Silvered Architectural Mirror",
+      "category": "glass",
+      "swatch_hex": "#E8ECEE"
+    },
+    "sheer_linen": {
+      "label": "Sheer Oatmeal Belgian Flax Linen",
+      "category": "textile",
+      "swatch_hex": "#DFD6C7"
+    }
+  },
+  "components": {
+    "vanity_cabinet": {
+      "id": "vanity_cabinet",
+      "label": "Floating Vanity Drawers",
+      "group": "Vanity Zone",
+      "material": "cabinetry_greige",
+      "default_material": "cabinetry_greige",
+      "visible": true,
+      "toggleable_visibility": false,
+      "available_materials": [
+        "cabinetry_greige",
+        "ribbed_honey_oak",
+        "cabinetry_oak",
+        "cabinetry_front_white",
+        "travertine_veincut"
+      ]
+    },
+    "vanity_counter_sinks": {
+      "id": "vanity_counter_sinks",
+      "label": "Vanity Counter & Dual Marble-Apron Sinks",
+      "group": "Vanity Zone",
+      "material": "calacatta_viola",
+      "default_material": "calacatta_viola",
+      "visible": true,
+      "toggleable_visibility": false,
+      "available_materials": [
+        "calacatta_viola",
+        "carrara_marble",
+        "travertine_veincut",
+        "limestone_dado",
+        "chiseled_limestone_wall"
+      ]
+    },
+    "vanity_sink_west": {
+      "id": "vanity_sink_west",
+      "label": "Second Sink, Faucet & Mirror — West Bay",
+      "group": "Vanity Zone",
+      "type": "feature_toggle",
+      "enabled": true,
+      "default_enabled": true,
+      "visible": true,
+      "toggleable_visibility": true,
+      "controls_flag": "is_west_second_sink",
+      "alt_variant_group": "west_single_sink_alt",
+      "material": null,
+      "default_material": null,
+      "available_materials": []
+    },
+    "vanity_mirrors": {
+      "id": "vanity_mirrors",
+      "label": "Vanity Mirror Medicine Cabinets",
+      "group": "Vanity Zone",
+      "material": "mirror",
+      "default_material": "mirror",
+      "visible": true,
+      "toggleable_visibility": true,
+      "available_materials": [
+        "mirror"
+      ]
+    },
+    "vanity_feature_wall": {
+      "id": "vanity_feature_wall",
+      "label": "Vanity 78-Inch Stone Feature Wall",
+      "group": "Vanity Zone",
+      "material": "chiseled_limestone_wall",
+      "default_material": "chiseled_limestone_wall",
+      "visible": true,
+      "toggleable_visibility": false,
+      "available_materials": [
+        "chiseled_limestone_wall",
+        "travertine_veincut",
+        "zellige_ivory",
+        "zellige_square_sand",
+        "limewash_plaster",
+        "calacatta_viola",
+        "carrara_marble"
+      ]
+    },
+    "builtin_tub": {
+      "id": "builtin_tub",
+      "label": "Built-In Soaking Tub Deck & Apron",
+      "group": "Soaking Tub Zone",
+      "material": "travertine_veincut",
+      "default_material": "travertine_veincut",
+      "visible": true,
+      "toggleable_visibility": false,
+      "available_materials": [
+        "travertine_veincut",
+        "calacatta_viola",
+        "carrara_marble",
+        "limestone_dado",
+        "chiseled_limestone_wall",
+        "zellige_ivory",
+        "zellige_square_sand"
+      ]
+    },
+    "builtin_tub_basin": {
+      "id": "builtin_tub_basin",
+      "label": "Built-In Tub Interior Basin",
+      "group": "Soaking Tub Zone",
+      "material": "matte_white_tub",
+      "default_material": "matte_white_tub",
+      "visible": true,
+      "toggleable_visibility": false,
+      "available_materials": [
+        "matte_white_tub",
+        "porcelain_white",
+        "travertine_veincut",
+        "carrara_marble"
+      ]
+    },
+    "tub_wainscot": {
+      "id": "tub_wainscot",
+      "label": "45-Inch Tub Surround Wainscot",
+      "group": "Soaking Tub Zone",
+      "material": "travertine_veincut",
+      "default_material": "travertine_veincut",
+      "visible": true,
+      "toggleable_visibility": false,
+      "available_materials": [
+        "travertine_veincut",
+        "calacatta_viola",
+        "carrara_marble",
+        "limestone_dado",
+        "chiseled_limestone_wall",
+        "zellige_ivory",
+        "zellige_square_sand",
+        "limewash_plaster"
+      ]
+    },
+    "tub_curtain": {
+      "id": "tub_curtain",
+      "label": "Ceiling-Track Sheer Linen Curtain",
+      "group": "Soaking Tub Zone",
+      "material": "sheer_linen",
+      "default_material": "sheer_linen",
+      "visible": true,
+      "toggleable_visibility": true,
+      "available_materials": [
+        "sheer_linen",
+        "cabinetry_front_white"
+      ]
+    },
+    "tub_stool_props": {
+      "id": "tub_stool_props",
+      "label": "Honey-Oak Bath Stool & Draped Towel",
+      "group": "Soaking Tub Zone",
+      "material": "ribbed_honey_oak",
+      "default_material": "ribbed_honey_oak",
+      "visible": true,
+      "toggleable_visibility": true,
+      "available_materials": [
+        "ribbed_honey_oak",
+        "cabinetry_oak",
+        "cabinetry_greige",
+        "travertine_veincut",
+        "dark_metal_accent"
+      ]
+    },
+    "shower_glass": {
+      "id": "shower_glass",
+      "label": "78-Inch Curved-Corner Fluted Shower Screen & Door",
+      "group": "Walk-In Shower & Toilet",
+      "material": "reeded_glass",
+      "default_material": "reeded_glass",
+      "visible": true,
+      "toggleable_visibility": true,
+      "available_materials": [
+        "reeded_glass",
+        "shower_glass"
+      ]
+    },
+    "shower_walls": {
+      "id": "shower_walls",
+      "label": "Walk-In Shower Tile & Niche",
+      "group": "Walk-In Shower & Toilet",
+      "material": "zellige_ivory",
+      "default_material": "zellige_ivory",
+      "visible": true,
+      "toggleable_visibility": false,
+      "available_materials": [
+        "zellige_ivory",
+        "zellige_square_sand",
+        "travertine_veincut",
+        "calacatta_viola",
+        "carrara_marble",
+        "chiseled_limestone_wall"
+      ]
+    },
+    "toilet_fixture": {
+      "id": "toilet_fixture",
+      "label": "Wall-Hung Toto Toilet",
+      "group": "Walk-In Shower & Toilet",
+      "material": "porcelain_white",
+      "default_material": "porcelain_white",
+      "visible": true,
+      "toggleable_visibility": false,
+      "available_materials": [
+        "porcelain_white",
+        "matte_white_tub",
+        "cabinetry_greige"
+      ]
+    },
+    "toilet_walls": {
+      "id": "toilet_walls",
+      "label": "Toilet Alcove Tile",
+      "group": "Walk-In Shower & Toilet",
+      "material": "zellige_square_sand",
+      "default_material": "zellige_square_sand",
+      "visible": true,
+      "toggleable_visibility": false,
+      "available_materials": [
+        "zellige_square_sand",
+        "zellige_ivory",
+        "travertine_veincut",
+        "chiseled_limestone_wall",
+        "limewash_plaster",
+        "calacatta_viola",
+        "carrara_marble"
+      ]
+    },
+    "bath_fixtures_metal": {
+      "id": "bath_fixtures_metal",
+      "label": "Style 1 Avalon Faucets, Shower, Tub Filler & Hardware",
+      "group": "Bathroom Surfaces & Hardware",
+      "material": "aged_brass",
+      "default_material": "aged_brass",
+      "visible": true,
+      "toggleable_visibility": false,
+      "available_materials": [
+        "aged_brass",
+        "polished_nickel",
+        "brushed_nickel",
+        "dark_metal_accent"
+      ]
+    },
+    "bath_floor": {
+      "id": "bath_floor",
+      "label": "Bathroom Stone Floor & Skirting",
+      "group": "Bathroom Surfaces & Hardware",
+      "material": "checkerboard_stone_floor",
+      "default_material": "checkerboard_stone_floor",
+      "visible": true,
+      "toggleable_visibility": false,
+      "available_materials": [
+        "checkerboard_stone_floor",
+        "travertine_veincut",
+        "limestone_floor",
+        "carrara_marble",
+        "calacatta_viola"
+      ]
+    },
+    "bath_dry_walls": {
+      "id": "bath_dry_walls",
+      "label": "Bathroom Upper & Dry Plaster Walls",
+      "group": "Bathroom Surfaces & Hardware",
+      "material": "limewash_plaster",
+      "default_material": "limewash_plaster",
+      "visible": true,
+      "toggleable_visibility": false,
+      "available_materials": [
+        "limewash_plaster",
+        "drywall_white",
+        "chiseled_limestone_wall",
+        "travertine_veincut",
+        "zellige_ivory",
+        "zellige_square_sand"
+      ]
+    },
+    "pocket_door": {
+      "id": "pocket_door",
+      "label": "Fluted Glass Sliding Pocket Door",
+      "group": "Bathroom Surfaces & Hardware",
+      "material": "reeded_glass",
+      "default_material": "reeded_glass",
+      "visible": true,
+      "toggleable_visibility": true,
+      "available_materials": [
+        "reeded_glass",
+        "shower_glass",
+        "ribbed_honey_oak",
+        "cabinetry_greige",
+        "cabinetry_front_white"
+      ]
+    },
+    "east_spa_millwork": {
+      "id": "east_spa_millwork",
+      "label": "East Spa Ribbed-Oak Cabinets (Linens, Storage & East Built-In)",
+      "group": "East Spa Millwork",
+      "material": "ribbed_honey_oak",
+      "default_material": "ribbed_honey_oak",
+      "visible": true,
+      "toggleable_visibility": true,
+      "available_materials": [
+        "ribbed_honey_oak",
+        "cabinetry_oak",
+        "cabinetry_greige",
+        "cabinetry_front_white"
+      ]
+    },
+    "east_spa_counters": {
+      "id": "east_spa_counters",
+      "label": "East Spa Countertops & Backsplashes",
+      "group": "East Spa Millwork",
+      "material": "calacatta_viola",
+      "default_material": "calacatta_viola",
+      "visible": true,
+      "toggleable_visibility": true,
+      "available_materials": [
+        "calacatta_viola",
+        "carrara_marble",
+        "travertine_veincut",
+        "limestone_dado",
+        "ribbed_honey_oak"
+      ]
+    },
+    "front_bedroom_wardrobes": {
+      "id": "front_bedroom_wardrobes",
+      "label": "15'-4\" Front Bedroom Scribed Wardrobes",
+      "group": "Front Bedroom Millwork",
+      "material": "cabinetry_front_white",
+      "default_material": "cabinetry_front_white",
+      "visible": true,
+      "toggleable_visibility": true,
+      "available_materials": [
+        "cabinetry_front_white",
+        "cabinetry_greige",
+        "cabinetry_oak",
+        "ribbed_honey_oak"
+      ]
+    },
+    "front_bedroom_desk": {
+      "id": "front_bedroom_desk",
+      "label": "Front Bedroom White-Oak Desk & Dresser",
+      "group": "Front Bedroom Millwork",
+      "material": "cabinetry_oak",
+      "default_material": "cabinetry_oak",
+      "visible": true,
+      "toggleable_visibility": true,
+      "available_materials": [
+        "cabinetry_oak",
+        "ribbed_honey_oak",
+        "cabinetry_front_white",
+        "cabinetry_greige"
+      ]
+    }
+  },
+  "structural_groups": {
+    "bath_trim_and_glazing": {
+      "id": "bath_trim_and_glazing",
+      "label": "Bathroom Windows (W3/W4/W5) & Entry Door Trim",
+      "editable": false
+    },
+    "bedroom_and_hall_arch": {
+      "id": "bedroom_and_hall_arch",
+      "label": "Bedroom, Hallway & Staircase Architecture",
+      "editable": false
+    },
+    "bedroom_staging": {
+      "id": "bedroom_staging",
+      "label": "Primary Bedroom Furniture & Textiles",
+      "editable": false
+    },
+    "ceiling_and_skylight": {
+      "id": "ceiling_and_skylight",
+      "label": "Vaulted & Shed Ceilings, W2 Skylight & LED Wafers",
+      "editable": false
+    },
+    "exterior_context": {
+      "id": "exterior_context",
+      "label": "Exterior Garden Trees, Cedar Fences & Neighbor Context",
+      "editable": false
+    }
+  }
+}
